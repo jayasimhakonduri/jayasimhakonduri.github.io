@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jaya Simha Konduri — AI Backend Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #080C14;
+    --surface:  #0D1421;
+    --card:     #111827;
+    --border:   #1E2D45;
+    --navy:     #1B2A4A;
+    --teal:     #0D9EDD;
+    --teal2:    #00D4FF;
+    --gold:     #F5A623;
+    --text:     #E8EEF6;
+    --muted:    #6B8CAE;
+    --mono:     'Space Mono', monospace;
+    --sans:     'Syne', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+
+  /* ── NOISE TEXTURE ── */
+  body::before{
+    content:'';position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none;z-index:0;opacity:.4
+  }
+
+  /* ── NAV ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.2rem 4rem;
+    background:rgba(8,12,20,.85);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border)}
+  .nav-logo{font-family:var(--mono);font-size:.85rem;color:var(--teal);letter-spacing:.15em}
+  .nav-links{display:flex;gap:2.5rem}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    transition:color .2s}
+  .nav-links a:hover{color:var(--teal2)}
+
+  /* ── HERO ── */
+  #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;
+    position:relative;padding:8rem 4rem 4rem;text-align:center}
+  .hero-grid{position:absolute;inset:0;
+    background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:60px 60px;opacity:.25;pointer-events:none}
+  .hero-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(13,158,221,.12) 0%,transparent 70%);pointer-events:none}
+  .hero-inner{position:relative;z-index:1;max-width:860px}
+  .hero-tag{font-family:var(--mono);font-size:.75rem;color:var(--teal);letter-spacing:.2em;
+    text-transform:uppercase;margin-bottom:1.5rem;
+    animation:fadeUp .6s ease both}
+  h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:1.05;
+    background:linear-gradient(135deg,#fff 40%,var(--teal2));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    animation:fadeUp .6s .1s ease both}
+  .hero-sub{font-size:1.15rem;color:var(--muted);margin:1.5rem 0 2.5rem;line-height:1.7;
+    animation:fadeUp .6s .2s ease both}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;
+    margin-bottom:3rem;animation:fadeUp .6s .3s ease both}
+  .badge{background:var(--card);border:1px solid var(--border);border-radius:100px;
+    padding:.4rem 1rem;font-family:var(--mono);font-size:.72rem;color:var(--teal2);letter-spacing:.08em}
+  .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+    animation:fadeUp .6s .4s ease both}
+  .btn{padding:.85rem 2rem;border-radius:6px;font-family:var(--sans);font-weight:700;
+    font-size:.85rem;letter-spacing:.06em;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,158,221,.35)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+
+  /* ── SECTIONS ── */
+  section{padding:6rem 4rem;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .section-label{font-family:var(--mono);font-size:.7rem;color:var(--teal);letter-spacing:.2em;
+    text-transform:uppercase;margin-bottom:.75rem}
+  .section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;margin-bottom:3rem;
+    background:linear-gradient(90deg,#fff,var(--muted));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+  /* ── STATS BAR ── */
+  .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--border);border:1px solid var(--border);border-radius:12px;
+    overflow:hidden;margin:0 4rem 0;max-width:1100px;margin-left:auto;margin-right:auto}
+  .stat-item{background:var(--card);padding:2rem;text-align:center}
+  .stat-num{font-size:2.5rem;font-weight:800;color:var(--teal2);font-family:var(--mono)}
+  .stat-label{font-size:.78rem;color:var(--muted);margin-top:.4rem;letter-spacing:.08em}
+
+  /* ── SKILLS ── */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:1.5rem;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+  .skill-icon{font-size:1.6rem;margin-bottom:.75rem}
+  .skill-name{font-weight:700;font-size:.9rem;margin-bottom:.5rem;color:var(--text)}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+  .skill-tag{background:rgba(13,158,221,.1);border:1px solid rgba(13,158,221,.2);
+    border-radius:4px;padding:.2rem .55rem;font-family:var(--mono);font-size:.68rem;color:var(--teal2)}
+
+  /* ── PROJECTS ── */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:2rem;transition:all .25s;position:relative;overflow:hidden}
+  .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--teal),var(--teal2));transform:scaleX(0);
+    transform-origin:left;transition:transform .3s}
+  .project-card:hover::before{transform:scaleX(1)}
+  .project-card:hover{border-color:rgba(13,158,221,.4);transform:translateY(-4px);
+    box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .project-num{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-bottom:.75rem}
+  .project-title{font-size:1.15rem;font-weight:700;margin-bottom:.6rem;color:var(--text)}
+  .project-desc{font-size:.88rem;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+  .project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+  .stack-tag{background:var(--navy);border-radius:4px;padding:.22rem .55rem;
+    font-family:var(--mono);font-size:.65rem;color:var(--muted)}
+  .impact-row{display:flex;flex-wrap:wrap;gap:.5rem}
+  .impact-pill{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);
+    border-radius:100px;padding:.25rem .75rem;font-size:.72rem;color:var(--gold)}
+
+  /* ── EXPERIENCE ── */
+  .exp-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:2rem 2.5rem;margin-bottom:1.5rem;position:relative;
+    border-left:3px solid var(--teal)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;
+    flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem}
+  .exp-company{font-weight:800;font-size:1.05rem;color:var(--text)}
+  .exp-date{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+  .exp-title{color:var(--teal);font-size:.9rem;font-weight:600;margin-bottom:1rem}
+  .exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+  .exp-bullets li{font-size:.88rem;color:var(--muted);line-height:1.6;padding-left:1.2rem;position:relative}
+  .exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:.75rem;top:.1rem}
+  .exp-bullets li strong{color:var(--text)}
+
+  /* ── CONTACT ── */
+  #contact{text-align:center}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1rem;margin-top:3rem}
+  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:1.75rem;text-align:center;text-decoration:none;
+    transition:all .2s;color:var(--text)}
+  .contact-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+  .contact-icon{font-size:1.8rem;margin-bottom:.75rem}
+  .contact-label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+  .contact-val{font-family:var(--mono);font-size:.82rem;color:var(--teal2)}
+
+  /* ── FOOTER ── */
+  footer{text-align:center;padding:2.5rem 4rem;border-top:1px solid var(--border);
+    font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    section{padding:4rem 1.5rem}
+    .stats-bar{grid-template-columns:repeat(2,1fr);margin:0 1.5rem}
+    h1{font-size:2.4rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">jsk://portfolio</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Available for Senior AI / Backend Roles</div>
+    <h1>Jaya Simha Konduri</h1>
+    <p class="hero-sub">
+      AI Backend Engineer building production LLM platforms, RAG pipelines,<br>
+      and FinOps systems that process <strong style="color:var(--teal2)">50M+ records/day</strong> across AWS & Azure.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">🤖 LLM / RAG Architect</span>
+      <span class="badge">⚡ FastAPI · PySpark</span>
+      <span class="badge">☁️ AWS · Azure</span>
+      <span class="badge">🏆 FinOps Certified</span>
+      <span class="badge">🔗 AutoGen Multi-Agent</span>
+      <span class="badge">4.5+ Years Experience</span>
+    </div>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="mailto:jayasimha557@gmail.com" class="btn btn-ghost">Get In Touch</a>
+      <a href="https://linkedin.com/in/jaya-simha-713234130" class="btn btn-ghost" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar reveal">
+  <div class="stat-item"><div class="stat-num">50M+</div><div class="stat-label">Records/Day Processed</div></div>
+  <div class="stat-item"><div class="stat-num">40%</div><div class="stat-label">RAG Accuracy Gain</div></div>
+  <div class="stat-item"><div class="stat-num">20%</div><div class="stat-label">Cloud Cost Reduction</div></div>
+  <div class="stat-item"><div class="stat-num">4.5yr</div><div class="stat-label">Production Experience</div></div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Work With</div>
+  <div class="section-title reveal">Technical Expertise</div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="skill-icon">🧠</div><div class="skill-name">AI / LLM Systems</div><div class="skill-tags"><span class="skill-tag">RAG</span><span class="skill-tag">AutoGen</span><span class="skill-tag">LangChain</span><span class="skill-tag">Azure OpenAI</span><span class="skill-tag">Prompt Eng.</span><span class="skill-tag">pgvector</span></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">⚡</div><div class="skill-name">Backend Engineering</div><div class="skill-tags"><span class="skill-tag">FastAPI</span><span class="skill-tag">Django</span><span class="skill-tag">Flask</span><span class="skill-tag">Async Python</span><span class="skill-tag">Microservices</span><span class="skill-tag">REST APIs</span></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🔍</div><div class="skill-name">Search & Vector DBs</div><div class="skill-tags"><span class="skill-tag">OpenSearch</span><span class="skill-tag">Druid</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">Redis</span></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">📊</div><div class="skill-name">Data Engineering</div><div class="skill-tags"><span class="skill-tag">PySpark</span><span class="skill-tag">ETL Pipelines</span><span class="skill-tag">Pandas</span><span class="skill-tag">Apache Druid</span><span class="skill-tag">Billing Analytics</span></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">☁️</div><div class="skill-name">Cloud & DevOps</div><div class="skill-tags"><span class="skill-tag">AWS</span><span class="skill-tag">Azure</span><span class="skill-tag">Docker</span><span class="skill-tag">CI/CD</span><span class="skill-tag">GitHub Actions</span></div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🔐</div><div class="skill-name">Security & Quality</div><div class="skill-tags"><span class="skill-tag">OAuth2</span><span class="skill-tag">JWT</span><span class="skill-tag">Rate Limiting</span><span class="skill-tag">80%+ Test Coverage</span></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured Work</div>
+  <div class="section-title reveal">Key Projects</div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01 / RAG PLATFORM</div>
+      <div class="project-title">Enterprise RAG Chatbot</div>
+      <div class="project-desc">Production-grade retrieval-augmented generation system for enterprise knowledge retrieval. Handles multi-turn conversations with accurate, context-aware responses across 500+ users.</div>
+      <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">OpenSearch</span><span class="stack-tag">Azure OpenAI</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">Docker</span></div>
+      <div class="impact-row"><span class="impact-pill">↑ 40% accuracy</span><span class="impact-pill">500+ users</span><span class="impact-pill">35% cost reduction</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02 / FINOPS</div>
+      <div class="project-title">FinOps Analytics Platform</div>
+      <div class="project-desc">Multi-cloud cost analytics platform with real-time billing insights, automated reporting, and trend analysis across AWS & Azure estates. Processes 50M+ billing records per day.</div>
+      <div class="project-stack"><span class="stack-tag">PySpark</span><span class="stack-tag">Apache Druid</span><span class="stack-tag">FastAPI</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">AWS</span></div>
+      <div class="impact-row"><span class="impact-pill">50M+ records/day</span><span class="impact-pill">↓ 20% cloud cost</span><span class="impact-pill">3× query speed</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03 / NL-TO-SQL</div>
+      <div class="project-title">NL-to-SQL Data Assistant</div>
+      <div class="project-desc">Natural language query engine enabling non-technical users to interrogate relational databases using plain English. Schema-aware prompting with query validation and explain plans.</div>
+      <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">Azure OpenAI</span><span class="stack-tag">LangChain</span><span class="stack-tag">PostgreSQL</span></div>
+      <div class="impact-row"><span class="impact-pill">↓ 70% SQL requests</span><span class="impact-pill">Self-serve analytics</span></div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04 / MULTI-AGENT</div>
+      <div class="project-title">AutoGen Orchestration Engine</div>
+      <div class="project-desc">Multi-agent workflow system enabling autonomous reasoning, tool use, and ITSM integration. Automates billing workflows and complex enterprise tasks with minimal human intervention.</div>
+      <div class="project-stack"><span class="stack-tag">AutoGen</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Python</span><span class="stack-tag">Azure OpenAI</span></div>
+      <div class="impact-row"><span class="impact-pill">↓ 60% manual effort</span><span class="impact-pill">ITSM integrated</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title reveal">Professional Experience</div>
+
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div class="exp-company">Everest DX India Pvt Ltd</div>
+      <div class="exp-date">Jan 2022 – Present</div>
+    </div>
+    <div class="exp-title">AI Backend Engineer · Software Developer</div>
+    <ul class="exp-bullets">
+      <li>Architected <strong>production RAG pipeline</strong> (OpenSearch + Azure OpenAI) — <strong>40% accuracy gain</strong>, serving 500+ enterprise users</li>
+      <li>Built <strong>AutoGen multi-agent system</strong> for NL-to-SQL and workflow automation — <strong>60% reduction</strong> in manual analytics effort</li>
+      <li>Engineered <strong>PySpark ETL</strong> processing <strong>50M+ billing records/day</strong>, driving 20% cloud cost reduction</li>
+      <li>Designed <strong>FastAPI async microservices</strong> handling 10K+ req/day with Redis caching — latency reduced <strong>45%</strong></li>
+      <li>Led <strong>monolith-to-microservices migration</strong> cutting deployment lead time by 50%</li>
+      <li>Optimized <strong>PostgreSQL + Druid queries</strong> — API response time from ~800ms to <strong>under 200ms</strong></li>
+    </ul>
+  </div>
+
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div class="exp-company">Birlasoft</div>
+      <div class="exp-date">Sep 2021 – Dec 2021</div>
+    </div>
+    <div class="exp-title">Software Developer — Reliance Jio Carbon Platform</div>
+    <ul class="exp-bullets">
+      <li>Delivered backend enhancements improving <strong>system reliability and uptime</strong> for the Jio Carbon platform</li>
+      <li>Worked in <strong>Agile sprints</strong> with cross-functional teams across enterprise-grade applications</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <div class="section-title reveal">Open to Opportunities</div>
+  <p style="color:var(--muted);max-width:520px;margin:0 auto;line-height:1.7;font-size:.95rem">
+    I'm actively looking for <strong style="color:var(--text)">Senior AI/Backend Engineer</strong> roles at product companies and MNCs like Google, CGI, Microsoft, and high-growth startups.
+  </p>
+  <div class="contact-grid reveal">
+    <a href="mailto:jayasimha557@gmail.com" class="contact-card">
+      <div class="contact-icon">📧</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-val">jayasimha557@gmail.com</div>
+    </a>
+    <a href="tel:+918331817027" class="contact-card">
+      <div class="contact-icon">📱</div>
+      <div class="contact-label">Phone</div>
+      <div class="contact-val">+91-8331817027</div>
+    </a>
+    <a href="https://linkedin.com/in/jaya-simha-713234130" target="_blank" class="contact-card">
+      <div class="contact-icon">💼</div>
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-val">jaya-simha-713234130</div>
+    </a>
+    <a href="https://github.com/jayasimhakonduri" target="_blank" class="contact-card">
+      <div class="contact-icon">🐙</div>
+      <div class="contact-label">GitHub</div>
+      <div class="contact-val">jayasimhakonduri</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  Built with ♥ by Jaya Simha Konduri · Hyderabad, India · Open to relocation
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(els => {
+    els.forEach(el => { if(el.isIntersecting) { el.target.classList.add('visible'); obs.unobserve(el.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
